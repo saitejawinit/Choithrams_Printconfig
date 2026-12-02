@@ -43,7 +43,7 @@
 </style>
 </head>
 <body>
-<header><b>Print Template Config – Tax Invoice</b> &nbsp;|&nbsp; every layout value used by the app's invoice print is here: edit, check the preview, download the JSON and commit it to the repo root as <code>commit it to <code>templates/&lt;printer&gt;.json</code>lt;printercommit it to <code>templates/&lt;printer&gt;.json</code>gt;.json</code></header>
+<header><b>Print Template Config – Invoice, Receipt, Statement, Van stock</b> <span id="verBadge" style="background:#fff;color:#036;border-radius:10px;padding:1px 9px;margin-left:6px;font-weight:bold"></span> &nbsp;|&nbsp; every layout value used by the app's invoice print is here: edit, check the preview, download the JSON and commit it to the repo root as <code>commit it to <code>templates/&lt;printer&gt;.json</code>lt;printercommit it to <code>templates/&lt;printer&gt;.json</code>gt;.json</code></header>
 <main>
   <section>
     <h2>Template</h2>
@@ -181,7 +181,90 @@ const DEFAULT_FORMATS={
   "statement.body.formateAmount":"%1$-10.10s %2$-1.1s %3$-18.18s"+CRLF,
   "vanstock.detailsLine1New":"%1$-34.34s %2$35.35s"+CRLF,
   "vanstock.formateHeader1":"%1$26.26s %2$-25.25s %3$-25.25s %4$8.8s %5$10.10s "+CRLF,
-  "vanstock.formatheader":"%1$-12.12s %2$-45.45s %3$-5.5s  %4$-5.5s %5$-15.15s %6$-14.14s %7$-14.14s %8$-16.16s  "+CRLF
+  "vanstock.formatheader":"%1$-12.12s %2$-45.45s %3$-5.5s  %4$-5.5s %5$-15.15s %6$-14.14s %7$-14.14s %8$-16.16s  "+CRLF,
+  // credit note + reports (same strings as the Android code)
+  "creditnote.header.detailsLine1":"%1$-16.16s %2$12.12s %3$22.22s %4$16.16s",
+  "creditnote.header.detailsLine2":"%1$-24.24s %2$42.42s"+CRLF,
+  "creditnote.header.detailsLine3":"%1$-10.10s %2$-6.6s %3$-24.24s %4$-20.20s"+CRLF,
+  "creditnote.header.detailsLine4":"%1$-20.20s %2$-42.42s"+CRLF,
+  "creditnote.header.middleHeading":"%1$-18.18s %2$-35.35s"+CRLF,
+  "creditnote.header.addressFormat":"%1$-20.20s %2$-18.18s %3$-14.14s %4$-18.18s"+CRLF,
+  "creditnote.header.addressFormatcustdata":"%1$-22.22s %2$-32.32s %3$-5.5s %4$-14.14s"+CRLF,
+  "creditnote.header.addressFormatNew":"%1$-38.38s %2$-15.15s %3$-18.18s"+CRLF,
+  "creditnote.header.addressFormatOMAN":"%1$-38.38s %2$-33.33s"+CRLF,
+  "creditnote.header.addressFormatNew1":"%1$-62.62s %2$-3.3s "+CRLF,
+  "creditnote.header.middleHeadingBew":"%1$-65.65s"+CRLF,
+  "creditnote.items.detailsLine1":"%1$-16.16s %2$12.12s %3$22.22s %4$16.16s",
+  "creditnote.items.detailsLine2":"%1$-24.24s %2$42.42s"+CRLF,
+  "creditnote.items.detailsLine3":"%1$-13.13s %2$-8.8s %3$-20.20s %4$-23.23s"+CRLF,
+  "creditnote.items.formateHeader":"%1$-12.12s %2$-20.20s %3$15.15s %4$10.10s %5$7.7s %6$8.8s %7$8.8s %8$10.10s %9$17.17s %10$11.11s"+CRLF,
+  "creditnote.items.formateHeader_New":"%1$-12.12s %2$-30.29s %3$15.15s %4$7.7s %5$10.10s %6$11.11s %7$10.10s %8$17.17s %9$12.12s "+CRLF,
+  "creditnote.items.formateDividerTotal":"%1$-70.70s %2$66.66s "+CRLF,
+  "creditnote.items.formateTotal":"%1$-107.107s %2$-10.10s %3$-1.1s %4$-15.15s "+CRLF,
+  "creditnote.items.footer":"%1$-23.23s %2$11.11s %3$30.30s "+CRLF,
+  "creditnote.items.footerNet":"%1$-32.32s %2$11.11s %3$21.21s "+CRLF,
+  "creditnote.items.chequeDetails":"%1$14.14s %2$19.19s %3$20.20s "+CRLF,
+  "report.pendingInvoices.detailsLine3":"%1$-10.10s %2$-6.6s %3$-24.24s %4$-20.20s"+CRLF,
+  "report.pendingInvoices.addressFormatNew1":"%1$-62.62s %2$-3.3s "+CRLF,
+  "report.pendingInvoices.middleHeadingBew":"%1$-65.65s"+CRLF,
+  "report.pendingInvoices.addressFormatcustdata":"%1$-22.22s %2$-26.26s %3$-6.6s %4$-14.14s"+CRLF,
+  "report.goodStockMovement.detailsLine1":"%1$-5.5s %2$-15.15s %3$20.20s %4$17.17s %5$-5.5s",
+  "report.goodStockMovement.formateHeader":"%1$-7.7s %2$-20.20s %3$10.10s %4$10.10s %5$8.8s %6$10.10s %7$8.8s %8$8.8s %9$10.10s %10$9.9s %11$8.8s %12$10.10s %13$10.10s"+CRLF,
+  "report.goodStockMovement.formateDividerTotal":"%1$-136.136s"+CRLF,
+  "report.goodStockMovement.formateTotal":"%1$-107.107s %2$-10.10s %3$-1.1s %4$-15.15s "+CRLF,
+  "report.goodStockMovement.footer":"%1$23.23s %2$-23.23s %3$11.11s %4$30.30s "+CRLF,
+  "report.goodStockMovement.footerNet":"%1$-32.32s %2$11.11s %3$21.21s "+CRLF,
+  "report.goodStockMovement.chequeDetails":"%1$14.14s %2$19.19s %3$20.20s "+CRLF,
+  "report.journeyCustomers.detailsLine1":"%1$-8.8s %2$-15.15s %3$20.20s %4$15.15s %5$-8.8s",
+  "report.journeyCustomers.formatItem":"%1$-18.18s %2$-25.25s %3$25.25s %4$-25.25s  %5$-15.15s  %6$-20.20s"+CRLF,
+  "report.cashReconciliation.detailsLine1":"%1$-11.11s %2$15.15s %3$24.24s %4$14.14s  %5$11.11s "+CRLF,
+  "report.cashReconciliation.detailsLine2":"%1$-12.12s %2$16.146s %3$22.22s %4$13.13s %5$12.12 \r\ns",
+  "report.cashReconciliation.detailsLine3":"%1$-11.11s %2$12.12s %3$21.21s %4$21.21s %5$10.10s "+CRLF,
+  "report.cashReconciliation.detailsLine4":"%1$-50.50s ",
+  "report.cashReconciliation.detailsLine5":"%1$-50.50s ",
+  "report.cashReconciliation.detailsLine1.2":"%1$-11.11s %2$15.15s %3$24.24s %4$14.14s  %5$11.11s",
+  "report.cashReconciliation.detailsLine2.2":"%1$-10.10s %2$22.22s %3$17.17s %4$13.13s %5$13.13s",
+  "report.cashReconciliation.detailsLine3.2":"%1$-15.15s %2$8.8s %3$21.21s %4$21.21s %5$10.10s",
+  "report.cashReconciliation.detailsLine4.2":"%1$-50.50s ",
+  "report.cashReconciliation.detailsLine5.2":"%1$-50.50s ",
+  "report.routeSummary.formateTitle1":"%1$-50.50s "+CRLF,
+  "report.routeSummary.detailsLine1":"%1$-5.5s %2$-30.30s %3$-10.10s %4$20.20s \r",
+  "report.collections.formateHeader":"%1$-15.15s %2$-12.12s %3$-25.25s %4$-5.5s %5$-8.8s %6$-1.1s %7$-15.15s %8$15.15s %9$-5.5s %10$-5.5s %11$-15.15s "+CRLF,
+  // all-reports printer (same strings as the Android code)
+  "allreports.printHeaderSummary.detailsLine1":"%1$-14.14s %2$-11.11s %3$-20.20s %4$20.20s \r",
+  "allreports.printHeaderSummary.detailsLine2":"%1$-20.20s %2$20.20s %3$11.11s %4$14.14s \r",
+  "allreports.printHeaderSummary.detailsLine3":"%1$-5.5s %2$-16.16s %3$-20.20s %4$16.16s %5$5.5s \r",
+  "allreports.printFooter1.detailsLine3":"%1$-5.5s %2$-52.52s ",
+  "allreports.printFooter1.detailsLine4":"%1$-7.7s %2$-5.5s %3$40.40s "+CRLF,
+  "allreports.printFooter1.detailsLine5":"%1$-7.7s %2$-35.35s %3$18.18s "+CRLF,
+  "allreports.printFooter1.detailsLine6":"%1$-22.22s %2$-22.22s %3$20.20s",
+  "allreports.printFooter1.detailsLine10":"%1$-5.5s %2$-45.45s %3$10.10s "+CRLF,
+  "allreports.printInner.detailsLine1":"%1$-5.5s %2$-45.45s %3$10.10s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.detailsLine1":"%1$-16.16s %2$12.12s %3$22.22s %4$16.16s",
+  "allreports.printSalesSummaryDetailsItemInner.detailsLine2":"%1$-24.24s %2$42.42s"+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.detailsLine3":"%1$-13.13s %2$-8.8s %3$-20.20s %4$-23.23s"+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.formateHeader":"%1$-13.13s %2$-10.10s %3$-17.17s %4$-5.5s %5$-10.10s %6$-10.10s %7$-10.10s %8$-10.10s %9$-10.10s %10$-10.10s %11$-11.11s %12$-7.7s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.formateDividerTotal":"%1$-70.70s %2$66.66s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.formateTotal":"%1$-107.107s %2$-10.10s %3$-1.1s %4$-15.15s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.footer":"%1$-23.23s %2$11.11s %3$30.30s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.footerNet":"%1$-32.32s %2$11.11s %3$21.21s "+CRLF,
+  "allreports.printSalesSummaryDetailsItemInner.chequeDetails":"%1$14.14s %2$19.19s %3$20.20s "+CRLF,
+  "allreports.printCollections.formateHeader":"%1$-15.15s %2$-12.12s %3$-25.25s %4$-5.5s %5$-8.8s %6$-1.1s %7$-15.15s %8$15.15s %9$-5.5s %10$-5.5s %11$-15.15s "+CRLF,
+  "allreports.printCollectionsInner.formatItem":"%1$-18.18s %2$-12.12s %3$-28.28s  %4$-18.18s %5$12.12s  %6$-25.25s %7$-12.12s"+CRLF,
+  "allreports.printCollectionsInner.footerFormat":"%1$24.24s %2$42.42s"+CRLF,
+  "allreports.printSalesDetailInner.formateAmount":"%1$-10.10s %2$-1.1s %3$-18.18s"+CRLF,
+  "allreports.printSalesDetailInner.CollectionHeader":"%1$-1.1s %2$-50.50s %3$-10.10s "+CRLF,
+  "allreports.printSalesDetailInner.footer":"%1$-23.23s %2$11.11s %3$30.30s "+CRLF,
+  "allreports.printSalesDetailInner.chequeDetails":"%1$14.14s %2$19.19s %3$20.20s "+CRLF,
+  "allreports.printSalesDetailInner.formateHeader":"%1$-15.15s %2$-12.12s %3$-15.15s %4$-5.5s %5$-8.8s %6$-1.1s %7$-15.15s %8$-25.25s %9$-5.5s %10$-5.5s %11$-15.15s "+CRLF,
+  "allreports.printBadReturnInner.formateHeader":"%1$-6.6s %2$-20.20s %3$8.8s %4$-4.4s %5$-15.15s %6$-7.7s "+CRLF,
+  "allreports.printBadReturnInner.formatefooter":"%1$-24.24s %2$-2.2s %3$20.20s "+CRLF,
+  "allreports.printBadReturnInner.LineFormat":"%1$-60.60s "+CRLF,
+  "allreports.printGoodReturnInner.formateHeader":"%1$-12.12s %2$-25.25s %3$-2.2s %4$-1.1s %5$-18.18s %6$-8.8s "+CRLF,
+  "allreports.printGoodReturnInner.formatefooter":"%1$-20.20s %2$-2.2s %3$20.20s "+CRLF,
+  "allreports.printGoodReturnInner.LineFormat":"%1$-80.80s "+CRLF,
+  "allreports.printRouteSummary.formateTitle1":"%1$-50.50s "+CRLF,
+  "allreports.printRouteSummary.detailsLine1":"%1$-5.5s %2$-30.30s %3$-10.10s %4$20.20s \r"
 };
 const COMPRESS_RATIO=1.7;   // same constant as TemplatePrinterUtils.java
 const DEFAULT_LAYOUT={leftMargin:0,compressedLeftMargin:-1,maxLineChars:0,pageLines:61,topOffsetLines:0,bottomSpaceLines:4,
@@ -195,6 +278,12 @@ const $=id=>document.getElementById(id);
 /* ---------- form building ---------- */
 const esc2=v=>v.replace(/\r/g,"\\r").replace(/\n/g,"\\n");
 const unesc2=v=>v.replace(/\\r/g,"\r").replace(/\\n/g,"\n");
+const GROUP_NAMES={receipt:"Receipt",statement:"Customer statement",vanstock:"Van stock",creditnote:"Credit note",
+  "report.pendingInvoices":"Report: pending invoices","report.paymentSummary":"Report: payment summary","report.goodStockMovement":"Report: good stock movement",
+  "report.journeyCustomers":"Report: journey customers","report.cashReconciliation":"Report: cash reconciliation","report.salesSummary":"Report: sales summary",
+  "report.routeSummary":"Report: route summary","report.badReturn":"Report: bad return","report.goodReturn":"Report: good return","report.collections":"Report: collections"};
+const grp=k=>{const p=k.split(".");return p[0]==="report"||p[0]==="creditnote"||p[0]==="allreports"?p.slice(0,p[0]==="report"?2:2).join("."):p[0]};
+const grpName=g=>g.startsWith("allreports.")?"All reports: "+g.split(".")[1]:GROUP_NAMES[g]||GROUP_NAMES[g.split(".")[0]]||g;
 function build(){
   cfg.formats=Object.assign({},DEFAULT_FORMATS,cfg.formats||{});
   cfg.preview=cfg.preview||{logoLines:6};
@@ -205,7 +294,7 @@ function build(){
       ?`<label title="${hint}">${k}<input type="checkbox" data-l="${k}" ${cfg.layout[k]?"checked":""}></label>`
       :`<label title="${hint}">${k}<input type="number" data-l="${k}" value="${cfg.layout[k]??0}"></label>`).join("");
   $("formats").innerHTML=Object.keys(DEFAULT_FORMATS).map((k,i,a)=>
-    (k.includes(".")&&(i===0||a[i-1].split(".")[0]!==k.split(".")[0])?`<h4 style="margin:10px 0 2px">${k.split(".")[0]==="receipt"?"Receipt":k.split(".")[0]==="statement"?"Customer statement":k.split(".")[0]==="vanstock"?"Van stock":k.split(".")[0]}</h4>`:"")+
+    (k.includes(".")&&(i===0||grp(a[i-1])!==grp(k))?`<h4 style="margin:10px 0 2px">${grpName(grp(k))}</h4>`:"")+
     `<label class="f"><span>${k}</span><input class="wide" type="text" data-f="${k}" value="${esc2(cfg.formats[k]).replace(/"/g,"&quot;")}"></label>`).join("");
   document.querySelectorAll("[data-c],[data-l],[data-f],#ver").forEach(e=>e.oninput=e.onchange=fromForm);
   refresh();
@@ -219,7 +308,8 @@ function fromForm(){
   refresh();
 }
 function resetFormats(){cfg.formats=Object.assign({},DEFAULT_FORMATS);build()}
-function refresh(){$("json").value=JSON.stringify(cfg,null,2);render()}
+function showVer(){const b=$("verBadge");if(b)b.textContent=$("printer").value+" · version "+(cfg.version||"?")+(loadedVersion&&cfg.version!==loadedVersion?" (unsaved, published: "+loadedVersion+")":"")}
+function refresh(){showVer();$("json").value=JSON.stringify(cfg,null,2);render()}
 
 /* ---------- Java String.format subset: %n$[-][width][.prec]s ---------- */
 function jf(name,...args){
@@ -386,7 +476,7 @@ async function saveToGitHub(){
       const hint=r.status===401?" (token invalid or expired)":r.status===403||r.status===404?" (token needs Contents: Read and write on this repo)":r.status===409||r.status===422?" (file changed on GitHub – reload and try again)":"";
       ghStatus("Save failed: "+r.status+" "+(j.message||"")+hint,false);return;
     }
-    loadedVersion=cfg.version;
+    loadedVersion=cfg.version;showVer();
     const url=j.commit&&j.commit.html_url;
     ghStatus("Saved &#10003; "+path+" version "+cfg.version+(url?` &ndash; <a href="${url}" target="_blank">commit ${j.commit.sha.slice(0,7)}</a>`:"")+". In the app press <b>Refresh print config</b>.",true);
     flash("Saved");
