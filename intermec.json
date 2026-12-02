@@ -1,0 +1,58 @@
+{
+  "printer": "intermec",
+  "version": 4,
+  "codes": {
+    "boldOn": "1B47",
+    "boldOff": "1B48",
+    "smallFont": "1B0F",
+    "normalSize": "1B2100",
+    "doubleWideOn": "1B5701",
+    "doubleWideOff": "1B5700",
+    "init": "",
+    "lineSpacing": "",
+    "formFeed": "0C"
+  },
+  "layout": {
+    "leftMargin": 0,
+    "maxLineChars": 0,
+    "flushEachLine": true,
+    "lineDelayMs": 20,
+    "extraBlankLinesAtEnd": 0,
+    "sendFormFeedAtEnd": true,
+    "postPrintDelayMs": 1500,
+    "pageDelayMs": 3000,
+    "formFeedPerPage": true,
+    "pageLines": 61,
+    "topOffsetLines": 0,
+    "bottomSpaceLines": 4,
+    "salesHeaderLines": 13,
+    "salesTotalFooterLines": 18,
+    "titleWidth": 35,
+    "titleShift": 3,
+    "arabicLeftPad": -1,
+    "arabicMaxChars": 0,
+    "compressedLeftMargin": -1
+  },
+  "formats": {
+    "middleHeading": "%1$-18.18s %2$-35.35s\r\n",
+    "addressFormat": "%1$-28.28s %2$-16.16s %3$-14.14s %4$-18.18s\r\n",
+    "addressFormatNew": "%1$-44.44s %2$-15.15s %3$-18.18s\r\n",
+    "detailsLine3": "%1$-10.10s %2$-6.6s %3$-24.24s %4$-20.20s\r\n",
+    "addressFormatNew1": "%1$-62.62s %2$-3.3s \r\n",
+    "addressFormatcustdata": "%1$-22.22s %2$-32.32s %3$-5.5s %4$-14.14s\r\n",
+    "middleHeadingBew": "%1$-65.65s\r\n",
+    "sectionLabelFormat": "%1$20.20s %2$15.15s  %3$5.5s",
+    "itemTableFormat": "%1$-12.12s %2$-30.29s %3$15.15s %4$7.7s %5$10.10s %6$11.11s %7$10.10s %8$17.17s %9$12.12s \r\n",
+    "tableDividerFormat": "%1$-124.124s \r\n",
+    "tableTotalDividerFormat": "%1$-70.70s %2$66.66s \r\n",
+    "footerFormat": "%1$-20.20s %2$15.15s %3$2.2s",
+    "separatorFormat": "%1$-66.66s \r\n",
+    "paymentDueFormat": "%1$-33.33s %2$11.11s %3$10.10s \r\n",
+    "bottomLineFormat": "%1$68.68s\r\n",
+    "signatureFormat": "%1$2.2s %2$30.30s %3$2.2s %4$30.30s \r\n",
+    "copyLabelFormat": "%1$-35.35s %2$-10.10s\r\n"
+  },
+  "preview": {
+    "logoLines": 6
+  }
+}
