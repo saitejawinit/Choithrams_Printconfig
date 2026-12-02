@@ -1,6 +1,5 @@
 {
   "printer": "intermec",
-  "version": 5,
   "codes": {
     "boldOn": "1B47",
     "boldOff": "1B48",
@@ -14,14 +13,8 @@
   },
   "layout": {
     "leftMargin": 0,
+    "compressedLeftMargin": -1,
     "maxLineChars": 0,
-    "flushEachLine": true,
-    "lineDelayMs": 20,
-    "extraBlankLinesAtEnd": 0,
-    "sendFormFeedAtEnd": true,
-    "postPrintDelayMs": 1500,
-    "pageDelayMs": 3000,
-    "formFeedPerPage": true,
     "pageLines": 61,
     "topOffsetLines": 0,
     "bottomSpaceLines": 4,
@@ -31,7 +24,13 @@
     "titleShift": 3,
     "arabicLeftPad": -1,
     "arabicMaxChars": 0,
-    "compressedLeftMargin": -1
+    "flushEachLine": true,
+    "lineDelayMs": 20,
+    "pageDelayMs": 3000,
+    "formFeedPerPage": true,
+    "sendFormFeedAtEnd": true,
+    "extraBlankLinesAtEnd": 0,
+    "postPrintDelayMs": 1500
   },
   "formats": {
     "middleHeading": "%1$-18.18s %2$-35.35s\r\n",
@@ -82,7 +81,8 @@
     "vanstock.formateHeader1": "%1$26.26s %2$-25.25s %3$-25.25s %4$8.8s %5$10.10s \r\n",
     "vanstock.formatheader": "%1$-12.12s %2$-45.45s %3$-5.5s  %4$-5.5s %5$-15.15s %6$-14.14s %7$-14.14s %8$-16.16s  \r\n"
   },
+  "version": 6,
   "preview": {
-    "logoLines": 5
+    "logoLines": 4
   }
 }
