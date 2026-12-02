@@ -53,6 +53,6 @@
     "copyLabelFormat": "%1$-35.35s %2$-10.10s\r\n"
   },
   "preview": {
-    "logoLines": 6
+    "logoLines": 5
   }
 }
