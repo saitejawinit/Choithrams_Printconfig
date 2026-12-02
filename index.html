@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Template Config – Tax Invoice</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#222}
+  header{background:#1f3a5f;color:#fff;padding:14px 20px}
+  main{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:16px;max-width:1600px;margin:auto}
+  @media(max-width:1000px){main{grid-template-columns:1fr}}
+  section{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px #0002}
+  h2{margin:0 0 10px;font-size:15px}
+  label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+  label.f{display:block}
+  label.f span{display:block;font-size:11px;color:#555;margin-bottom:2px}
+  input[type=text],input[type=number]{width:50%;padding:4px;font-family:monospace}
+  input.wide{width:100%;box-sizing:border-box;font-size:11px}
+  textarea{width:100%;height:200px;font-family:monospace;font-size:12px;box-sizing:border-box}
+  button{padding:7px 14px;margin:4px 4px 0 0;border:0;border-radius:5px;background:#1f3a5f;color:#fff;cursor:pointer}
+  button.alt{background:#666}
+  small{color:#666}
+  #msg{margin-left:8px;color:#0a7}
+  details{margin-top:12px}
+  summary{cursor:pointer;font-weight:600;font-size:14px}
+
+  /* ---- paper preview ---- */
+  #paperWrap{overflow:auto;background:#d8dbe0;padding:14px;border-radius:6px}
+  #paper{background:#fdfdf8;width:max-content;min-width:100%;padding:10px 14px 30px;box-shadow:0 2px 8px #0003;position:relative}
+  .pre{border-bottom:1px dashed #9ab;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;
+       color:#2a7d3f;font-family:system-ui;font-weight:700;opacity:.75}
+  .pre b{font-size:22px;color:#1a2f5a}
+  .ln{white-space:pre;font-family:"Courier New",monospace;font-size:13px;line-height:15px;height:15px;color:#1b2a6b}
+  .ln.c{font-size:7.65px;line-height:15px}      /* compressed ~17cpi  (13px * 10/17) */
+  .ln.b{font-weight:700}
+  .ln.w{letter-spacing:.55em}                    /* double wide */
+  .ln .ar{direction:rtl;unicode-bidi:bidi-override;display:inline-block}
+  .ln .tr{background:#ffd5d5;color:#b00}         /* truncated by maxLineChars */
+  .mark{color:#999;font-size:11px;font-style:italic}
+  .ruler{font-family:monospace;font-size:10px;color:#aaa;white-space:pre}
+  #ref{max-width:100%;display:none;margin-top:10px;border:1px solid #bbb}
+  .opts{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 8px;font-size:13px;align-items:center}
+</style>
+</head>
+<body>
+<header><b>Print Template Config – Tax Invoice</b> &nbsp;|&nbsp; every layout value used by the app's invoice print is here: edit, check the preview, download the JSON and commit it to the repo root as <code>commit it to <code>templates/&lt;printer&gt;.json</code>lt;printercommit it to <code>templates/&lt;printer&gt;.json</code>gt;.json</code></header>
+<main>
+  <section>
+    <h2>Template</h2>
+    <label>File
+      <select id="printer"><option value="intermec">intermec.json</option><option value="honeywell">honeywell.json</option></select>
+    </label>
+    <button onclick="loadRemote()">Load published JSON</button>
+    <button class="alt" onclick="document.getElementById('file').click()">Open file…</button>
+    <input type="file" id="file" accept=".json" hidden>
+    <span id="msg"></span>
+
+    <h2 style="margin-top:14px">Layout, page &amp; timing</h2>
+    <div id="layout"></div>
+
+    <details open>
+      <summary>Format strings <small>(column widths – Java style, e.g. %1$-28.28s)</small></summary>
+      <p><small>Each value is a Java <code>String.format</code> pattern. <code>%2$-16.16s</code> = argument 2, left-aligned, width 16, cut at 16. Keep <code>\r\n</code> at the end where it already is. An invalid pattern is ignored by the app (the built-in default is used).</small></p>
+      <div id="formats"></div>
+      <button class="alt" onclick="resetFormats()">Reset formats to defaults</button>
+    </details>
+
+    <details>
+      <summary>Control codes <small>(hex, e.g. 1B47; empty = send nothing)</small></summary>
+      <div id="codes"></div>
+    </details>
+
+    <h2 style="margin-top:14px">JSON</h2>
+    <textarea id="json" spellcheck="false"></textarea><br>
+    <button onclick="applyJson()">Apply JSON to form</button>
+    <button onclick="download()">Download</button>
+    <button class="alt" onclick="copyJson()">Copy</button>
+    <p><small>Bump <b>version</b> on every change. In the app: Print &rarr; pick printer &rarr; <b>Refresh print config</b>.</small></p>
+  </section>
+
+  <section>
+    <h2>Invoice preview <small>(built from the same format strings as the app; sample data)</small></h2>
+    <div class="opts">
+      <label><input type="checkbox" id="showRuler" checked> column ruler</label>
+      <label title="Preview only – the stationery's pre-printed logo height. The app prints from line 0 (topOffsetLines).">Pre-printed logo area (lines) <input type="number" id="preLines" value="6" style="width:60px"></label>
+      <label>Copy label <select id="copyType"><option>Original</option><option>Duplicate</option></select></label>
+      <label><input type="checkbox" id="showRef"> show client screenshot</label>
+      <small>Red = cut by <i>maxLineChars</i>. Logo area is preview only (printed on the stationery).</small>
+    </div>
+    <div id="paperWrap"><div id="paper"></div></div>
+    <img id="ref" src="print_preview.png" alt="Client print preview">
+  </section>
+</main>
+<script>
+/* ---------- defaults (identical to the Java code) ---------- */
+const CODE_KEYS=["boldOn","boldOff","smallFont","normalSize","doubleWideOn","doubleWideOff","init","lineSpacing","formFeed"];
+const LAYOUT={
+  leftMargin:["n","spaces before every normal line"],
+  compressedLeftMargin:["n","margin for item-table (compressed) lines; -1 = leftMargin x 1.7"],
+  maxLineChars:["n","cut normal lines at this width (0 = off)"],
+  pageLines:["n","lines per form (code: 61)"],
+  topOffsetLines:["n","blank lines before the header (code: 0)"],
+  bottomSpaceLines:["n","blank lines after the copy label (code: 4)"],
+  salesHeaderLines:["n","header lines used by the paging maths (code: 13)"],
+  salesTotalFooterLines:["n","footer lines reserved by the paging maths (code: 18)"],
+  titleWidth:["n","title centring width (code: 35)"],
+  titleShift:["n","title shift right (code: 3)"],
+  arabicLeftPad:["n","spaces before Arabic footer labels (-1 = code rule)"],
+  arabicMaxChars:["n","cut Arabic footer labels (0 = off)"],
+  flushEachLine:["b","flush after every line"],
+  lineDelayMs:["n","pause after every line (ms)"],
+  pageDelayMs:["n","wait after each page (ms)"],
+  formFeedPerPage:["b","send form feed at end of each page"],
+  sendFormFeedAtEnd:["b","form feed at end of job (skipped if the page already ended with one)"],
+  extraBlankLinesAtEnd:["n","extra blank lines at end of job"],
+  postPrintDelayMs:["n","wait before closing the connection (ms)"]
+};
+const CRLF="\r\n";
+const DEFAULT_FORMATS={
+  // header block
+  middleHeading:"%1$-18.18s %2$-35.35s"+CRLF,
+  addressFormat:"%1$-28.28s %2$-16.16s %3$-14.14s %4$-18.18s"+CRLF,
+  addressFormatNew:"%1$-44.44s %2$-15.15s %3$-18.18s"+CRLF,
+  detailsLine3:"%1$-10.10s %2$-6.6s %3$-24.24s %4$-20.20s"+CRLF,
+  addressFormatNew1:"%1$-62.62s %2$-3.3s "+CRLF,
+  addressFormatcustdata:"%1$-22.22s %2$-32.32s %3$-5.5s %4$-14.14s"+CRLF,
+  middleHeadingBew:"%1$-65.65s"+CRLF,
+  // item table
+  sectionLabelFormat:"%1$20.20s %2$15.15s  %3$5.5s",
+  itemTableFormat:"%1$-12.12s %2$-30.29s %3$15.15s %4$7.7s %5$10.10s %6$11.11s %7$10.10s %8$17.17s %9$12.12s "+CRLF,
+  tableDividerFormat:"%1$-124.124s "+CRLF,
+  tableTotalDividerFormat:"%1$-70.70s %2$66.66s "+CRLF,
+  // footer
+  footerFormat:"%1$-20.20s %2$15.15s %3$2.2s",
+  separatorFormat:"%1$-66.66s "+CRLF,
+  paymentDueFormat:"%1$-33.33s %2$11.11s %3$10.10s "+CRLF,
+  bottomLineFormat:"%1$68.68s"+CRLF,
+  // signatures
+  signatureFormat:"%1$2.2s %2$30.30s %3$2.2s %4$30.30s "+CRLF,
+  copyLabelFormat:"%1$-35.35s %2$-10.10s"+CRLF
+};
+const COMPRESS_RATIO=1.7;   // same constant as TemplatePrinterUtils.java
+let cfg={printer:"intermec",version:1,codes:{},layout:{},formats:{}};
+const $=id=>document.getElementById(id);
+
+/* ---------- form building ---------- */
+const esc2=v=>v.replace(/\r/g,"\\r").replace(/\n/g,"\\n");
+const unesc2=v=>v.replace(/\\r/g,"\r").replace(/\\n/g,"\n");
+function build(){
+  cfg.formats=Object.assign({},DEFAULT_FORMATS,cfg.formats||{});
+  cfg.preview=cfg.preview||{logoLines:6};
+  $("preLines").value=cfg.preview.logoLines;
+  $("codes").innerHTML=CODE_KEYS.map(k=>`<label>${k}<input type="text" data-c="${k}" value="${cfg.codes[k]??""}"></label>`).join("");
+  $("layout").innerHTML=`<label>version<input type="number" id="ver" value="${cfg.version||1}"></label>`+
+    Object.entries(LAYOUT).map(([k,[t,hint]])=>t==="b"
+      ?`<label title="${hint}">${k}<input type="checkbox" data-l="${k}" ${cfg.layout[k]?"checked":""}></label>`
+      :`<label title="${hint}">${k}<input type="number" data-l="${k}" value="${cfg.layout[k]??0}"></label>`).join("");
+  $("formats").innerHTML=Object.keys(DEFAULT_FORMATS).map(k=>
+    `<label class="f"><span>${k}</span><input class="wide" type="text" data-f="${k}" value="${esc2(cfg.formats[k]).replace(/"/g,"&quot;")}"></label>`).join("");
+  document.querySelectorAll("[data-c],[data-l],[data-f],#ver").forEach(e=>e.oninput=e.onchange=fromForm);
+  refresh();
+}
+function fromForm(){
+  document.querySelectorAll("[data-c]").forEach(e=>cfg.codes[e.dataset.c]=e.value.trim());
+  document.querySelectorAll("[data-l]").forEach(e=>cfg.layout[e.dataset.l]=e.type==="checkbox"?e.checked:parseInt(e.value||0,10));
+  document.querySelectorAll("[data-f]").forEach(e=>cfg.formats[e.dataset.f]=unesc2(e.value));
+  cfg.version=parseInt($("ver").value||1,10);
+  cfg.printer=$("printer").value;
+  refresh();
+}
+function resetFormats(){cfg.formats=Object.assign({},DEFAULT_FORMATS);build()}
+function refresh(){$("json").value=JSON.stringify(cfg,null,2);render()}
+
+/* ---------- Java String.format subset: %n$[-][width][.prec]s ---------- */
+function jf(name,...args){
+  let f=(cfg.formats&&cfg.formats[name]);
+  if(!f)f=DEFAULT_FORMATS[name];
+  return f.replace(/%(\d+)\$(-?)(\d*)(?:\.(\d+))?s/g,(m,i,left,w,prec)=>{
+    let v=String(args[i-1]??"");
+    if(prec!==undefined&&prec!=="")v=v.slice(0,+prec);
+    if(w)v=left?v.padEnd(+w):v.padStart(+w);
+    return v;
+  }).replace(/\r?\n$/,"");
+}
+const sp=n=>" ".repeat(Math.max(0,n));
+const num=(k,d)=>{const v=(cfg.layout||{})[k];return (v===undefined||v===null)?d:v};
+
+/* ---------- sample invoice (values from the client's printout) ---------- */
+const D={
+  vat:"100057393900003",division:"RAINBOW DIV-OOH",tax1:"PO BOX:5249-DUBAI-UAE",tax2:"TEL:04-2979991 FAX:04-2662931",tax3:"EMAIL:RAINBOW@CHOITHRAMS.COM",
+  invNo:"SR02B0045367",type:"CASH",date:"01/12/26",time:"02:14",page:1,
+  smanId:"21671",smanName:"ANAS-0502777139",route:"R028 - TB DEIRA - V",
+  cust:"154380",custVat:"100273483600003",tel:"971588681604",site:"TEA LEE CAFETERIA HOR LANS",addr:"DEIRA",
+  items:[
+    ["000057104","RAINBOW EVAP 4X410GM CATRNS","9716200674997","48","8CAS","190.00","80.00","+72.00(5%)","1,512.00"],
+    ["099915","CAN OPENER FOR RAINBOW","","1","1EA","0.01","0.00","+0.00(5%)","0.01"],
+    ["099025","WALL CALENDER LEONE","","1","1EA","0.01","0.00","+0.00(5%)","0.01"]],
+  tot:{disc:"80.00",vat:"+72.00",amt:"1,512.06"},
+  sales:"+1,520.06",discount:"-80.00",damaged:"+0.00",vatAmt:"+72.00",net:"+1,512.06"
+};
+
+/* ---------- invoice lines, same order as the Java code ---------- */
+function invoiceLines(){
+  const o=[]; const add=(m,t,ar)=>o.push({m,t,ar});   // m: n normal, b bold, c compressed, cb compressed bold, w wide bold
+  // header (printOrderHeaderNew, non-Oman branch)
+  add("b",jf("middleHeading","","VAT REG.NO. : "+D.vat));
+  add("b",jf("addressFormat",D.division,"","INVOICE NO   :",D.invNo));
+  add("b",jf("addressFormatNew",D.tax1," INVOICE Type :",D.type));
+  add("b",jf("addressFormatNew",D.tax2," INVOICE DATE :",D.date));
+  add("b",jf("addressFormatNew",D.tax3," DELIVERY DATE:",D.date));
+  add("b",jf("addressFormat","","","TIME         :",D.time+" PAGE:"+D.page));
+  // title: "%1$-pos.pos s %2$-len.len s ", pos=((titleWidth-len)/2)+titleShift
+  const h="TAX INVOICE", pos=Math.trunc((num("titleWidth",35)-h.length)/2)+num("titleShift",3);
+  add("w",sp(pos)+" "+h+" ");
+  add("n","");
+  add("b",jf("detailsLine3","SALESMAN: ",D.smanId," - "+D.smanName,""));
+  add("b",jf("addressFormatNew1","Route   : "+D.route,""));
+  add("b",jf("addressFormatcustdata","CUST    : "+D.cust,"CUST VAT NO:"+D.custVat,"TEL# ",D.tel));
+  add("b",jf("middleHeadingBew",D.site));
+  add("b",jf("middleHeadingBew",D.addr));
+  // item table (printOrderDetailsItemInnerAligned)
+  add("b",jf("sectionLabelFormat","","SALES",""),"المبيعات");
+  add("n","");
+  const U="_".repeat(148);
+  add("c",jf("itemTableFormat","","","","","","","DISCOUNT/","VAT",""));
+  add("c",jf("itemTableFormat","ITEM NO","ITEM DESCRIPTION","BARCODE","UPC","QTY","PRICE","REBATE","AMOUNT","AMOUNT"));
+  add("cb",jf("tableDividerFormat",U));
+  add("n","");
+  D.items.forEach(r=>add("cb",jf("itemTableFormat",...r)));
+  const head=o.length;
+  // ---- blank padding (spaceHeight) is inserted here later ----
+  add("cb",jf("tableTotalDividerFormat","","=".repeat(66)));
+  add("cb",jf("itemTableFormat","","","","TOTAL","","",D.tot.disc,D.tot.vat,D.tot.amt));
+  add("n","");
+  // footer (printOrderDetailsInner)
+  add("n",jf("footerFormat","NET DUE THIS INVOICE","",""),"صافي مستحق الفاتورة");
+  add("n",jf("footerFormat","SALES",D.sales,""),"المبيعات");
+  add("n",jf("footerFormat","DISCOUNT",D.discount,""),"الخصم");
+  add("n",jf("footerFormat","GOOD RETURNS","+0.00",""),"البضائع المرتجعة");
+  add("n",jf("footerFormat","DAMAGED RETURNS",D.damaged,""),"المرتجعات التالفة");
+  add("n",jf("footerFormat","VAT AMOUNT ",D.vatAmt,""),"ضريبة القيمة المضافة 5%");
+  add("n",jf("footerFormat","NET SALES",D.net,""),"صافي المبيعات");
+  add("n",jf("footerFormat","","-------------------",""));
+  add("n","");
+  add("n",jf("footerFormat","         TC CHARGED",D.net,""));
+  add("n",jf("separatorFormat","=".repeat(66)));
+  add("n",jf("paymentDueFormat"," PAYMENT DUE DATE : CASH ONLY ","",""));
+  add("n","");add("n","");add("n","");
+  add("n",jf("bottomLineFormat","-".repeat(68)));
+  // signatures (printCommonFooterArabic) + copy label
+  const cs="CUSTOMER SIGNATURE____________", ss="SALESMAN SIGNATURE____________";
+  add("b",jf("signatureFormat","",cs,"",ss));
+  add("n","");
+  add("b",jf("copyLabelFormat","",$("copyType").value.toUpperCase()));
+  const pageLines=num("pageLines",61)>0?num("pageLines",61):61, top=Math.max(0,num("topOffsetLines",0)), bottom=Math.max(0,num("bottomSpaceLines",4));
+  const fixed=o.length-head;                 // lines from the TOTAL divider to the copy label
+  const pad=Math.max(0,pageLines-top-bottom-head-fixed);
+  o.splice(head,0,...Array.from({length:pad},()=>({m:"n",t:"",ar:null})));
+  for(let i=0;i<bottom;i++)add("n","");
+  for(let i=0;i<top;i++)o.unshift({m:"n",t:"",ar:null});
+  return o;
+}
+
+/* ---------- render with the template applied exactly as TemplatePrinterUtils.shape() ---------- */
+function render(){
+  const lay=cfg.layout||{};
+  const lm=lay.leftMargin||0, mx=lay.maxLineChars||0;
+  const clm=(lay.compressedLeftMargin>=0)?lay.compressedLeftMargin:null;
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const pre=Math.max(0,parseInt($("preLines").value||0,10));
+  const pageLines=num("pageLines",61)>0?num("pageLines",61):61;
+  const arPad=num("arabicLeftPad",-1)>=0?num("arabicLeftPad",-1):1, arMax=num("arabicMaxChars",0);
+
+  let html=`<div class="pre" style="height:${pre*15+2}px"><span>Choithrams</span><b>T.CHOITHRAM &amp; SONS L.L.C</b><span>(pre-printed)</span></div>`;
+  if($("showRuler").checked){
+    let r="";for(let i=1;i<=132;i++)r+=(i%10===0)?String(i/10%10):(i%5===0?"+":".");
+    html+=`<div class="ln c ruler">${r}</div><div class="ln ruler" style="font-size:9px">${"1234567890".repeat(8)}</div>`;
+  }
+  let lineNo=0, marked=false;
+  const brk=over=>`<div class="ln mark" style="border-top:2px dashed ${over?"#c00":"#999"};color:${over?"#c00":"#999"}">— form break after ${pageLines} lines${over?" : CONTENT OVERFLOWS onto the next form":""} —</div>`;
+  invoiceLines().forEach(l=>{
+    if(lineNo===pageLines&&!marked){html+=brk(true);marked=true}
+    lineNo++;
+    const comp=l.m==="c"||l.m==="cb";
+    const margin=comp?(clm!==null?clm:Math.round(lm*COMPRESS_RATIO)):lm;
+    const maxc=comp?Math.round(mx*COMPRESS_RATIO):mx;
+    let body=l.t, cut="";
+    if(maxc>0&&body.length>maxc){cut=body.slice(maxc);body=body.slice(0,maxc)}
+    const cls="ln"+(comp?" c":"")+(l.m==="b"||l.m==="cb"||l.m==="w"?" b":"")+(l.m==="w"?" w":"");
+    let line=sp(margin)+esc(body)+(cut.trim()?`<span class="tr">${esc(cut)}</span>`:esc(cut));
+    if(l.ar){let a=l.ar;if(arMax>0&&a.length>arMax)a=a.slice(0,arMax);line+=sp(arPad)+`<span class="ar">${a}</span>`}
+    html+=`<div class="${cls}">${line||" "}</div>`;
+  });
+  if(!marked)html+=brk(false);
+  for(let i=0;i<(lay.extraBlankLinesAtEnd||0);i++)html+=`<div class="ln"> </div>`;
+  if(lay.formFeedPerPage)html+=`<div class="ln mark">— form feed sent at end of page —</div>`;
+  else if(lay.sendFormFeedAtEnd)html+=`<div class="ln mark">— form feed (page eject) at end of job —</div>`;
+  $("paper").innerHTML=html;
+}
+
+/* ---------- io ---------- */
+function applyJson(){try{cfg=JSON.parse($("json").value);cfg.codes=cfg.codes||{};cfg.layout=cfg.layout||{};cfg.formats=cfg.formats||{};build();flash("Applied")}catch(e){flash("Invalid JSON: "+e.message)}}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("json").value],{type:"application/json"}));a.download=$("printer").value+".json";a.click()}
+function copyJson(){navigator.clipboard.writeText($("json").value);flash("Copied")}
+async function loadRemote(){
+  try{const r=await fetch($("printer").value+".json?t="+Date.now());if(!r.ok)throw new Error(r.status);cfg=await r.json();cfg.codes=cfg.codes||{};cfg.layout=cfg.layout||{};cfg.formats=cfg.formats||{};build();flash("Loaded")}
+  catch(e){flash("Load failed: "+e.message)}
+}
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("json").value=t;applyJson()})};
+$("printer").onchange=loadRemote;
+$("showRuler").onchange=$("copyType").onchange=render;
+$("preLines").oninput=()=>{cfg.preview={logoLines:parseInt($("preLines").value||0,10)};refresh()};
+$("showRef").onchange=()=>$("ref").style.display=$("showRef").checked?"block":"none";
+function flash(m){$("msg").textContent=m;setTimeout(()=>$("msg").textContent="",3000)}
+build();
+loadRemote();
+</script>
+</body>
+</html>
